@@ -1,0 +1,40 @@
+{% extends 'layout.html' %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<h3 class="mb-4 text-center"> Panel de Control</h3>
+
+<div class="row text-center">
+
+  <div class="col-md-4">
+    <div class="card shadow">
+      <div class="card-body">
+        <h5> Turnos</h5>
+        <p>Gestiona las reservas de clientes</p>
+        <a href="{{ url_for('turnos') }}" class="btn btn-dark btn-sm">Ver Turnos</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card shadow">
+      <div class="card-body">
+        <h5>✂ Servicios</h5>
+        <p>Administra cortes y precios</p>
+        <a href="{{ url_for('servicios') }}" class="btn btn-dark btn-sm">Ver Servicios</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card shadow">
+      <div class="card-body">
+        <h5> Pagos</h5>
+        <p>Controla el flujo de caja</p>
+        <a href="{{ url_for('pagos') }}" class="btn btn-dark btn-sm">Ver Pagos</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

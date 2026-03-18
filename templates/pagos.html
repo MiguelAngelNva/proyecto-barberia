@@ -1,0 +1,51 @@
+{% extends 'layout.html' %}
+{% block title %}Pagos{% endblock %}
+
+{% block content %}
+<h3 class="mb-3"> Registro de Pagos</h3>
+
+<table class="table table-striped shadow-sm">
+  <thead class="table-dark">
+    <tr>
+      <th>ID</th>
+      <th>Servicio</th>
+      <th>Método</th>
+      <th>Monto</th>
+      <th>Fecha</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for p in pagos %}
+    <tr>
+      <td>{{ p[0] }}</td>
+      <td>{{ p[1] }}</td>
+      <td>{{ p[2] }}</td>
+      <td>${{ p[3] }}</td>
+      <td>{{ p[4] }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<hr>
+
+<h5> Registrar Pago</h5>
+<form method="POST">
+  <div class="row">
+    <div class="col">
+      <select name="metodo" class="form-select">
+        <option>Efectivo</option>
+        <option>Tarjeta</option>
+        <option>Transferencia</option>
+      </select>
+    </div>
+    <div class="col">
+      <input type="number" name="monto" placeholder="Monto" class="form-control" required>
+    </div>
+    <div class="col-auto">
+      <button class="btn btn-dark">Cobrar</button>
+    </div>
+  </div>
+</form>
+
+{% endblock %}

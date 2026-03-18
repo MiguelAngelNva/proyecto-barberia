@@ -1,0 +1,53 @@
+{% extends 'layout.html' %}
+{% block title %}Turnos{% endblock %}
+
+{% block content %}
+<h3 class="mb-3"> Gestión de Turnos</h3>
+
+<table class="table table-striped shadow-sm">
+  <thead class="table-dark">
+    <tr>
+      <th>ID</th>
+      <th>Cliente</th>
+      <th>Fecha</th>
+      <th>Hora</th>
+      {% if rol == 'admin' %}
+      <th>Acciones</th>
+      {% endif %}
+    </tr>
+  </thead>
+  <tbody>
+    {% for t in turnos %}
+    <tr>
+      <td>{{ t[0] }}</td>
+      <td>{{ t[1] }}</td>
+      <td>{{ t[2] }}</td>
+      <td>{{ t[3] }}</td>
+      {% if rol == 'admin' %}
+      <td>
+        <a href="#" class="btn btn-danger btn-sm">Cancelar</a>
+      </td>
+      {% endif %}
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<hr>
+
+<h5> Reservar nuevo turno</h5>
+<form method="POST">
+  <div class="row">
+    <div class="col">
+      <input type="date" name="fecha" class="form-control" required>
+    </div>
+    <div class="col">
+      <input type="time" name="hora" class="form-control" required>
+    </div>
+    <div class="col-auto">
+      <button class="btn btn-dark">Reservar</button>
+    </div>
+  </div>
+</form>
+
+{% endblock %}

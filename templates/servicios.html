@@ -1,0 +1,53 @@
+{% extends 'layout.html' %}
+{% block title %}Servicios{% endblock %}
+
+{% block content %}
+<h3 class="mb-3"> Servicios Disponibles</h3>
+
+<table class="table table-bordered shadow-sm">
+  <thead class="table-dark">
+    <tr>
+      <th>ID</th>
+      <th>Servicio</th>
+      <th>Precio</th>
+      {% if rol == 'admin' %}
+      <th>Acciones</th>
+      {% endif %}
+    </tr>
+  </thead>
+  <tbody>
+    {% for s in servicios %}
+    <tr>
+      <td>{{ s[0] }}</td>
+      <td>{{ s[1] }}</td>
+      <td>${{ s[2] }}</td>
+      {% if rol == 'admin' %}
+      <td>
+        <a href="#" class="btn btn-warning btn-sm">Editar</a>
+        <a href="#" class="btn btn-danger btn-sm">Eliminar</a>
+      </td>
+      {% endif %}
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% if rol == 'admin' %}
+<hr>
+<h5> Agregar Servicio</h5>
+<form method="POST">
+  <div class="row">
+    <div class="col">
+      <input type="text" name="nombre" placeholder="Nombre del servicio" class="form-control" required>
+    </div>
+    <div class="col">
+      <input type="number" name="precio" placeholder="Precio" class="form-control" required>
+    </div>
+    <div class="col-auto">
+      <button class="btn btn-dark">Agregar</button>
+    </div>
+  </div>
+</form>
+{% endif %}
+
+{% endblock %}
